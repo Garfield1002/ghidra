@@ -702,8 +702,8 @@ attach variables [ r16_x reg16_x ]                      [ R8W  R9W  R10W R11W R1
 attach variables [ r8_x0  reg8_x0 ]                     [ AL   CL   DL   BL   SPL  BPL  SIL  DIL  ];
 attach variables [ r8_x1  reg8_x1 ]                     [ R8B  R9B  R10B R11B R12B R13B R14B R15B ];
 attach variables [ debugreg_x ]  [ DR8 DR9 DR10 DR11 DR12 DR13 DR14 DR15 ];
-attach variables creg  [ CR0 CR1 CR2 CR3 CR4 CR5 CR6 CR7 ];
-attach variables creg_x [ CR8 CR9 CR10 CR11 CR12 CR13 CR14 CR15 ];
+attach variables creg  [ CR0 _ CR2 CR3 CR4 _ _ _ ];
+attach variables creg_x [ CR8 _ _ _ _ _ _ _ ];
 @else
 attach variables [ testreg ]   [ TR0 TR1 TR2 TR3 TR4 TR5 TR6 TR7 ];
 attach variables creg  [ CR0 _ CR2 CR3 CR4 _ _ _ ];
@@ -4108,8 +4108,7 @@ define pcodeop TaskRegister;
 @endif
 }
 @ifdef IA64
-:MOV Rmr64, debugreg    is $(LONGMODE_ON) & vexMode=0 & bit64=1 & byte=0xf; byte=0x21; Rmr64 & debugreg      { Rmr64 = debugreg; }
-:MOV Rmr64, debugreg_x  is $(LONGMODE_ON) & vexMode=0 & bit64=1 & rexRprefix=1 & byte=0xf; byte=0x21; Rmr64 & debugreg_x     { Rmr64 = debugreg_x; }
+:MOV Rmr64, debugreg    is $(LONGMODE_ON) & vexMode=0 & rexRprefix=0 & bit64=1 & byte=0xf; byte=0x21; Rmr64 & debugreg      { Rmr64 = debugreg; }
 @endif
 
 :MOV debugreg, Rmr32    is $(LONGMODE_OFF) & vexMode=0 & byte=0xf; byte=0x23; Rmr32 & debugreg      {
@@ -4120,8 +4119,7 @@ define pcodeop TaskRegister;
 @endif
 }
 @ifdef IA64
-:MOV debugreg, Rmr64    is $(LONGMODE_ON) & vexMode=0 & bit64=1 & byte=0xf; byte=0x23; Rmr64 & debugreg & mod=3      { debugreg = Rmr64; }
-:MOV debugreg_x, Rmr64  is $(LONGMODE_ON) & vexMode=0 & bit64=1 & rexRprefix=1 & byte=0xf; byte=0x23; Rmr64 & debugreg_x & mod=3     { debugreg_x = Rmr64; }
+:MOV debugreg, Rmr64    is $(LONGMODE_ON) & vexMode=0 & rexRprefix=0 & bit64=1 & byte=0xf; byte=0x23; Rmr64 & debugreg & mod=3      { debugreg = Rmr64; }
 @endif
 
 @ifndef IA64
