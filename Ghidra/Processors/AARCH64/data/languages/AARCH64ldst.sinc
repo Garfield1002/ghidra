@@ -127,7 +127,10 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 1;
 	Rtttt_VPR64[56,8] = *:1 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 1;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
+	zext_zd(Ztttt);
 	build ldst_wback;
 }
 
@@ -172,7 +175,10 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 2;
 	Rtttt_VPR64[48,16] = *:2 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 2;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
+	zext_zd(Ztttt);
 	build ldst_wback;
 }
 
@@ -201,7 +207,10 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 4;
 	Rtttt_VPR64[32,32] = *:4 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 4;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
+	zext_zd(Ztttt);
 	build ldst_wback;
 }
 
@@ -222,7 +231,10 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 8;
 	Rtttt_VPR64[0,64] = *:8 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 8;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
+	zext_zd(Ztttt);
 	build ldst_wback;
 }
 
@@ -575,7 +587,9 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0110 & b_1011=
 	tmp_ldXn = tmp_ldXn + 1;
 	Rttt_VPR64[56,8] = *:1 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 1;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
 	build ldst_wback;
 }
 
@@ -612,7 +626,9 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0110 & b_1011=
 	tmp_ldXn = tmp_ldXn + 2;
 	Rttt_VPR64[48,16] = *:2 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 2;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
 	build ldst_wback;
 }
 
@@ -637,7 +653,9 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0110 & b_1011=
 	tmp_ldXn = tmp_ldXn + 4;
 	Rttt_VPR64[32,32] = *:4 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 4;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
 	build ldst_wback;
 }
 
@@ -656,7 +674,9 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0110 & b_1011=
 	tmp_ldXn = tmp_ldXn + 8;
 	Rttt_VPR64[0,64] = *:8 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 8;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
 	build ldst_wback;
 }
 
@@ -917,7 +937,7 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0111 & b_1011=
 	tmp_ldXn = tmp_ldXn + 1;
 	Rt_VPR64[56,8] = *:1 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 1;
-	# neglected zexts
+	zext_zd(Zt);
 	build ldst_wback;
 }
 
@@ -938,7 +958,7 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0111 & b_1011=
 	tmp_ldXn = tmp_ldXn + 2;
 	Rt_VPR64[48,16] = *:2 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 2;
-	# neglected zexts
+	zext_zd(Zt);
 	build ldst_wback;
 }
 
@@ -955,7 +975,7 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0111 & b_1011=
 	tmp_ldXn = tmp_ldXn + 4;
 	Rt_VPR64[32,32] = *:4 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 4;
-	# neglected zexts
+	zext_zd(Zt);
 	build ldst_wback;
 }
 
@@ -970,7 +990,7 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0111 & b_1011=
 	tmp_ldXn = Rn_GPR64xsp;
 	Rt_VPR64[0,64] = *:8 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 8;
-	# neglected zexts
+	zext_zd(Zt);
 	build ldst_wback;
 }
 
@@ -1127,7 +1147,8 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b1010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 1;
 	Rtt_VPR64[56,8] = *:1 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 1;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
 	build ldst_wback;
 }
 
@@ -1156,7 +1177,8 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b1010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 2;
 	Rtt_VPR64[48,16] = *:2 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 2;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
 	build ldst_wback;
 }
 
@@ -1177,7 +1199,8 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b1010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 4;
 	Rtt_VPR64[32,32] = *:4 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 4;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
 	build ldst_wback;
 }
 
@@ -1194,7 +1217,8 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b1010 & b_1011=
 	tmp_ldXn = tmp_ldXn + 8;
 	Rtt_VPR64[0,64] = *:8 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 8;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
 	build ldst_wback;
 }
 
@@ -2050,7 +2074,8 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b1000 & b_1011=
 	tmp_ldXn = tmp_ldXn + 1;
 	Rtt_VPR64[56,8] = *:1 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 1;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
 	build ldst_wback;
 }
 
@@ -2079,7 +2104,8 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b1000 & b_1011=
 	tmp_ldXn = tmp_ldXn + 2;
 	Rtt_VPR64[48,16] = *:2 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 2;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
 	build ldst_wback;
 }
 
@@ -2100,7 +2126,8 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b1000 & b_1011=
 	tmp_ldXn = tmp_ldXn + 4;
 	Rtt_VPR64[32,32] = *:4 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 4;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
 	build ldst_wback;
 }
 
@@ -3093,7 +3120,9 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0100 & b_1011=
 	tmp_ldXn = tmp_ldXn + 1;
 	Rttt_VPR64[56,8] = *:1 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 1;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
 	build ldst_wback;
 }
 
@@ -3130,7 +3159,9 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0100 & b_1011=
 	tmp_ldXn = tmp_ldXn + 2;
 	Rttt_VPR64[48,16] = *:2 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 2;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
 	build ldst_wback;
 }
 
@@ -3155,7 +3186,9 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0100 & b_1011=
 	tmp_ldXn = tmp_ldXn + 4;
 	Rttt_VPR64[32,32] = *:4 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 4;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
 	build ldst_wback;
 }
 
@@ -4345,7 +4378,10 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0000 & b_1011=
 	tmp_ldXn = tmp_ldXn + 1;
 	Rtttt_VPR64[56,8] = *:1 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 1;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
+	zext_zd(Ztttt);
 	build ldst_wback;
 }
 
@@ -4390,7 +4426,10 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0000 & b_1011=
 	tmp_ldXn = tmp_ldXn + 2;
 	Rtttt_VPR64[48,16] = *:2 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 2;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
+	zext_zd(Ztttt);
 	build ldst_wback;
 }
 
@@ -4419,7 +4458,10 @@ is b_31=0 & b_30=0 & b_2429=0b001100 & b_22=1 & b_21=0 & b_1215=0b0000 & b_1011=
 	tmp_ldXn = tmp_ldXn + 4;
 	Rtttt_VPR64[32,32] = *:4 tmp_ldXn;
 	tmp_ldXn = tmp_ldXn + 4;
-	# neglected zexts
+	zext_zd(Zt);
+	zext_zd(Ztt);
+	zext_zd(Zttt);
+	zext_zd(Ztttt);
 	build ldst_wback;
 }
 
