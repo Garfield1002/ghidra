@@ -650,10 +650,16 @@ define token sib (8)
   index64_x		= (3,5)
   xmm_vsib		= (3,5)
   xmm_vsib_x	= (3,5)
+  xmm_vsib_xv	= (3,5)
+  xmm_vsib_v	= (3,5)
   ymm_vsib		= (3,5)
   ymm_vsib_x	= (3,5)
+  ymm_vsib_xv	= (3,5)
+  ymm_vsib_v	= (3,5)
   zmm_vsib		= (3,5)
   zmm_vsib_x	= (3,5)
+  zmm_vsib_xv	= (3,5)
+  zmm_vsib_v	= (3,5)
   base			= (0,2)
   base_x		= (0,2)
   base64		= (0,2)
@@ -717,9 +723,9 @@ attach variables [ xmmreg xmmreg1 xmmreg2 xmm_vsib ] [ XMM0 XMM1 XMM2 XMM3 XMM4 
 
 attach variables [ xmmreg_x xmmreg1_x xmmreg2_b xmm_vsib_x ] [ XMM8 XMM9 XMM10 XMM11 XMM12 XMM13 XMM14 XMM15 ];
 
-attach variables [ xmmreg1_r xmmreg2_x ] [ XMM16 XMM17 XMM18 XMM19 XMM20 XMM21 XMM22 XMM23 ];
+attach variables [ xmmreg1_r xmmreg2_x xmm_vsib_v ] [ XMM16 XMM17 XMM18 XMM19 XMM20 XMM21 XMM22 XMM23 ];
 
-attach variables [ xmmreg1_rx xmmreg2_bx ] [ XMM24 XMM25 XMM26 XMM27 XMM28 XMM29 XMM30 XMM31 ];
+attach variables [ xmmreg1_rx xmmreg2_bx xmm_vsib_xv ] [ XMM24 XMM25 XMM26 XMM27 XMM28 XMM29 XMM30 XMM31 ];
 
 attach variables [ vexVVVV_XmmReg Xmm_imm8_7_4 ] [ XMM0 XMM1 XMM2 XMM3 XMM4 XMM5 XMM6 XMM7 XMM8 XMM9 XMM10 XMM11 XMM12 XMM13 XMM14 XMM15 ];
 
@@ -747,13 +753,13 @@ attach variables [ evexOpmask opmaskreg opmaskrm evexVopmask ] [ K0  K1  K2  K3 
 
 attach variables [ ymmreg ymmreg1 ymmreg2 ymm_vsib ]			[ YMM0 YMM1  YMM2  YMM3  YMM4  YMM5  YMM6  YMM7 ];
 attach variables [ ymmreg_x ymmreg1_x ymmreg2_b ymm_vsib_x ]	[ YMM8 YMM9 YMM10 YMM11 YMM12 YMM13 YMM14 YMM15 ];
-attach variables [ ymmreg1_r ymmreg2_x ]						[ YMM16 YMM17  YMM18  YMM19  YMM20  YMM21  YMM22  YMM23 ];
-attach variables [ ymmreg1_rx ymmreg2_bx ]						[ YMM24 YMM25  YMM26  YMM27  YMM28  YMM29  YMM30  YMM31 ];
+attach variables [ ymmreg1_r ymmreg2_x ymm_vsib_v ]						[ YMM16 YMM17  YMM18  YMM19  YMM20  YMM21  YMM22  YMM23 ];
+attach variables [ ymmreg1_rx ymmreg2_bx ymm_vsib_xv ]						[ YMM24 YMM25  YMM26  YMM27  YMM28  YMM29  YMM30  YMM31 ];
 
 attach variables [ zmmreg zmmreg1 zmmreg2 zmm_vsib ]			[ ZMM0 ZMM1  ZMM2  ZMM3  ZMM4  ZMM5  ZMM6  ZMM7 ];
 attach variables [ zmmreg_x zmmreg1_x zmmreg2_b zmm_vsib_x ]	[ ZMM8 ZMM9 ZMM10 ZMM11 ZMM12 ZMM13 ZMM14 ZMM15 ];
-attach variables [ zmmreg1_r zmmreg2_x ]						[ ZMM16 ZMM17  ZMM18  ZMM19  ZMM20  ZMM21  ZMM22  ZMM23 ];
-attach variables [ zmmreg1_rx zmmreg2_bx ]						[ ZMM24 ZMM25  ZMM26  ZMM27  ZMM28  ZMM29  ZMM30  ZMM31 ];
+attach variables [ zmmreg1_r zmmreg2_x zmm_vsib_v ]						[ ZMM16 ZMM17  ZMM18  ZMM19  ZMM20  ZMM21  ZMM22  ZMM23 ];
+attach variables [ zmmreg1_rx zmmreg2_bx zmm_vsib_xv ]						[ ZMM24 ZMM25  ZMM26  ZMM27  ZMM28  ZMM29  ZMM30  ZMM31 ];
 
 attach variables [ bnd1 bnd2 ]       [ BND0 BND1 BND2 BND3 _ _ _ _ ];
 attach variables [ bnd1_lb bnd2_lb ] [ BND0_LB BND1_LB BND2_LB BND3_LB _ _ _ _ ];
@@ -889,10 +895,16 @@ ZmmReg2:  zmmreg2_b  is rexBprefix=1 & zmmreg2_b                         { expor
 ZmmReg2:  zmmreg2_x  is vexMode=2 & rexBprefix=0 & rexXprefix=1 & zmmreg2_x          { export zmmreg2_x; }
 ZmmReg2:  zmmreg2_bx is vexMode=2 & rexBprefix=1 & rexXprefix=1 & zmmreg2_bx        { export zmmreg2_bx; }
 
+Xmm_vsib:  xmm_vsib_xv is vexMode=2 & evexVp=1 & rexXprefix=1 & xmm_vsib_xv { export xmm_vsib_xv; }
+Xmm_vsib:  xmm_vsib_v is vexMode=2 & evexVp=1 & rexXprefix=0 & xmm_vsib_v { export xmm_vsib_v; }
 Xmm_vsib:  xmm_vsib       is rexXprefix=0 & xmm_vsib                             { export xmm_vsib; }
 Xmm_vsib:  xmm_vsib_x     is rexXprefix=1 & xmm_vsib_x                           { export xmm_vsib_x; }
+Ymm_vsib:  ymm_vsib_xv is vexMode=2 & evexVp=1 & rexXprefix=1 & ymm_vsib_xv { export ymm_vsib_xv; }
+Ymm_vsib:  ymm_vsib_v is vexMode=2 & evexVp=1 & rexXprefix=0 & ymm_vsib_v { export ymm_vsib_v; }
 Ymm_vsib:  ymm_vsib       is rexXprefix=0 & ymm_vsib                             { export ymm_vsib; }
 Ymm_vsib:  ymm_vsib_x     is rexXprefix=1 & ymm_vsib_x                           { export ymm_vsib_x; }
+Zmm_vsib:  zmm_vsib_xv is vexMode=2 & evexVp=1 & rexXprefix=1 & zmm_vsib_xv { export zmm_vsib_xv; }
+Zmm_vsib:  zmm_vsib_v is vexMode=2 & evexVp=1 & rexXprefix=0 & zmm_vsib_v { export zmm_vsib_v; }
 Zmm_vsib:  zmm_vsib       is rexXprefix=0 & zmm_vsib                             { export zmm_vsib; }
 Zmm_vsib:  zmm_vsib_x     is rexXprefix=1 & zmm_vsib_x                           { export zmm_vsib_x; }
 @else
