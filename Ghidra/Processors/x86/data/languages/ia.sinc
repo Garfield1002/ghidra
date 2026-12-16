@@ -4249,6 +4249,12 @@ define pcodeop TaskRegister;
 :NOP rm16       is vexMode=0 & mandover & opsize=0 & byte=0x0f; byte=0x1f; rm16 & reg_opcode=0 ... { }
 :NOP rm32       is vexMode=0 & mandover & opsize=1 & byte=0x0f; byte=0x1f; rm32 & reg_opcode=0 ... { }
 
+@ifdef IA64
+:NOP rm64 is $(LONGMODE_ON) & vexMode=0 & opsize=2 & byte=0x0f; high5=3 & byte!=0x18; rm64 ... { }
+:NOP^"/reserved" rm64 is $(LONGMODE_ON) & vexMode=0 & opsize=2 & byte=0x0f; byte=0x18; rm64 & reg_opcode_hb=1 ... { }
+:NOP Rmr64 is $(LONGMODE_ON) & vexMode=0 & opsize=2 & byte=0x0f; byte=0x18; mod=3 & reg_opcode_hb=0 & Rmr64 { }
+@endif
+
 # See 'lockable.sinc' for memory destination, lockable variants
 :NOT Rmr8       is vexMode=0 & byte=0xf6; mod=3 & Rmr8 & reg_opcode=2         {  Rmr8 =  ~Rmr8; }
 :NOT Rmr16      is vexMode=0 & opsize=0 & byte=0xf7; mod=3 & Rmr16 & reg_opcode=2 { Rmr16 = ~Rmr16; }
