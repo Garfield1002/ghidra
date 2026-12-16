@@ -480,7 +480,7 @@ define context contextreg
 
 @define PRE_NO		"mandover=0"
 @define PRE_NOFX	"(mandover=0 | prefix_66=1)"
-@define PRE_66		"prefix_66=1"
+@define PRE_66		"mandover=1"
 @define PRE_F3		"prefix_f3=1"
 @define PRE_F2		"prefix_f2=1"
 
