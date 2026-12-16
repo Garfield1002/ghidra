@@ -6765,7 +6765,7 @@ is b_2431=0xd5 & b_2223=0 & l=1 & Op0=1 & Op1_uimm3 & CRn_CRx & CRm_CRx & Op2_ui
 # CONSTRUCT xd528001f/mask=xfff8001f MATCHED 1 DOCUMENTED OPCODES
 # AUNIT --inst xd528001f/mask=xfff8001f --status nodest
 
-:sysl Op1_uimm3, CRn_CRx, CRm_CRx, Op2_uimm3
+:sysl Rt_GPR64, Op1_uimm3, CRn_CRx, CRm_CRx, Op2_uimm3
 is b_2431=0xd5 & b_2223=0 & l=1 & Op0=1 & Op1_uimm3 & CRn_CRx & CRm_CRx & Op2_uimm3 & aa_Xt=31 & Rt_GPR64
 {
 	tmp1:4 = Op1_uimm3;
