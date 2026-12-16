@@ -117,7 +117,12 @@
 
 
 # fence P,Q 0000000f f00fffff SIMPLE (0, 0) 
-:fence pred,succ is pred & succ & op0001=0x3 & op0204=0x3 & op0506=0x0 & funct3=0x0 & fm=0x0 & op0711=0x0 & op1519=0x0
+:fence pred,succ is pred & succ & op0001=0x3 & op0204=0x3 & op0506=0x0 & funct3=0x0
+{
+	fence();
+}
+
+:fence.tso is op0006=0x0f & funct3=0 & fm=8 & pred=3 & succ=3
 {
 	fence();
 }
