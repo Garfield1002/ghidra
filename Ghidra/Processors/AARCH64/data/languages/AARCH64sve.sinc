@@ -116,7 +116,7 @@ is sve_b_2431=0b00000100 & sve_size_2223 & sve_b_1921=0b011 & sve_b_1718=0b01 & 
 :and Zd.T_imm13, Zd.T_imm13_2, "#"^sve_decode_bit_mask
 is sve_b_2431=0b00000101 & sve_b_23=1 & sve_b_22=0 & sve_b_1821=0b0000 & sve_imm13_0517 & sve_zdn_0004 & sve_decode_bit_mask & Zd.T_imm13 & Zd.T_imm13_2
 {
-	Zd.T_imm13 = SVE_and(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask:1);
+	Zd.T_imm13 = SVE_and(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask);
 }
 
 # and_z_zz.xml: AND (vectors, unpredicated) variant SVE
@@ -1055,7 +1055,7 @@ is sve_b_2431=0b00000101 & sve_imm2_2223 & sve_b_21=1 & sve_tsz_1620 & sve_b_101
 :dupm Zd.T_imm13, "#"^sve_decode_bit_mask
 is sve_b_1831=0b00000101110000 & sve_imm13_0517 & sve_zd_0004 & sve_decode_bit_mask & Zd.T_imm13
 {
-	Zd.T_imm13 = SVE_dupm(Zd.T_imm13, sve_decode_bit_mask:1);
+	Zd.T_imm13 = SVE_dupm(Zd.T_imm13, sve_decode_bit_mask);
 }
 
 # eon_eor_z_zi.xml: EON variant SVE
@@ -1065,7 +1065,7 @@ is sve_b_1831=0b00000101110000 & sve_imm13_0517 & sve_zd_0004 & sve_decode_bit_m
 :eon Zd.T_imm13, Zd.T_imm13_2, "#"^sve_decode_bit_mask
 is sve_b_2431=0b00000101 & sve_b_23=0 & sve_b_22=1 & sve_b_1821=0b0000 & sve_imm13_0517 & sve_zdn_0004 & sve_decode_bit_mask & Zd.T_imm13 & Zd.T_imm13_2
 {
-	Zd.T_imm13 = SVE_eon(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask:1);
+	Zd.T_imm13 = SVE_eon(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask);
 }
 
 # eor_p_p_pp.xml: EOR, EORS (predicates) variant Flag setting
@@ -4851,7 +4851,7 @@ is sve_b_2431=0b00000100 & sve_size_2223 & sve_b_1921=0b011 & sve_b_1718=0b11 & 
 :orn Zd.T_imm13, Zd.T_imm13_2, "#"^sve_decode_bit_mask
 is sve_b_2431=0b00000101 & sve_b_23=0 & sve_b_22=0 & sve_b_1821=0b0000 & sve_imm13_0517 & sve_zdn_0004 & sve_decode_bit_mask & Zd.T_imm13 & Zd.T_imm13_2
 {
-	Zd.T_imm13 = SVE_orn(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask:1);
+	Zd.T_imm13 = SVE_orn(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask);
 }
 
 # orn_p_p_pp.xml: ORN, ORNS (predicates) variant Flag setting
