@@ -4515,8 +4515,9 @@ is sf=0 & op=1 & s=1 & b_2428=0x1a & b_2123=0 & Rn=0x1f & opcode2=0x0 & Rm_GPR32
 {
 	tmp:4 = Rm_GPR32 + zext(!CY);
 	add_with_carry_flags(0,~tmp);
-	Rd_GPR64 = zext(-tmp);
-	resultflags(Rd_GPR32);
+	local result:4 = -tmp;
+	Rd_GPR64 = zext(result);
+	resultflags(result);
 	affectflags();
 }
 
@@ -5197,8 +5198,9 @@ is sf=0 & op=1 & s=1 & b_2428=0x1a & b_2123=0 & Rm_GPR32 & opcode2=0x0 & Rn_GPR3
 {
 	tmp:4 = Rm_GPR32 + zext(!CY);
 	add_with_carry_flags(Rn_GPR32, ~Rm_GPR32);
-	Rd_GPR64 = zext(Rn_GPR32 - tmp);
-	resultflags(Rd_GPR32);
+	local result:4 = Rn_GPR32 - tmp;
+	Rd_GPR64 = zext(result);
+	resultflags(result);
 	affectflags();
 }
 
