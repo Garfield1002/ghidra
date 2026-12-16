@@ -673,7 +673,7 @@ define pcodeop vcvtps2pd_avx ;
 @ifdef IA64
 :VCVTSD2SI Reg64, XmmReg2_m64 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_F2) & $(VEX_0F) & $(VEX_W1); byte=0x2D; Reg64 ... & XmmReg2_m64
 {
-	Reg64 = round(XmmReg2_m64[0,64]);
+	Reg64 = trunc(round(XmmReg2_m64[0,64]));
 }
 @endif
 
