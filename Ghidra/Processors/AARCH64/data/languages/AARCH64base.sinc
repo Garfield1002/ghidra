@@ -7926,39 +7926,51 @@ is b_1031=0b1101100111100000000000 & Rt_GPR64 & Rn_GPR64xsp
 # b_0031=1111100000111111110100..........
 
 # Single-copy Atomic 64-byte Load
-:ld64b Rn_GPR64, [Rt_GPR64xsp]
-is b_1031=0x3e0ff4 & Rn_GPR64 & Rt_GPR64xsp {
-	Rn_GPR64 = *Rt_GPR64xsp;
+# An LS64 transfer spans eight consecutive 64-bit registers.
+LS64Block: val is b_00=0 & b_0304!=3 & b_0004
+[ val = 0x4000 + 8 * b_0004; ]
+{ export *[register]:64 val; }
+LS64Regs: Rt_GPR64 is Rt_GPR64 & LS64Block { export LS64Block; }
+
+:ld64b LS64Regs, [Rn_GPR64xsp]
+is b_1031=0x3e0ff4 & LS64Regs & Rn_GPR64xsp {
+	LS64Regs = *:64 Rn_GPR64xsp;
 }
 
 
 # C6.2.292 ST64B page C6-1813 line 107121 MATCH xf83f9000/mask=xfffffc00
 # CONSTRUCT xf83f9000/mask=xfffffc00 MATCHED 1 DOCUMENTED OPCODES
 
-:st64b Rn_GPR64, [Rt_GPR64xsp]
-is b_1031=0x3e0fe4 & Rn_GPR64 & Rt_GPR64xsp {
-	*Rt_GPR64xsp = Rn_GPR64;
+:st64b LS64Regs, [Rn_GPR64xsp]
+is b_1031=0x3e0fe4 & LS64Regs & Rn_GPR64xsp {
+	*:64 Rn_GPR64xsp = LS64Regs;
 }
 
 
 # C6.2.293 ST64BV page C6-1814 line 107190 MATCH xf820b000/mask=xffe0fc00
 # CONSTRUCT xf820b000/mask=xffe0fc00 MATCHED 1 DOCUMENTED OPCODES
 define pcodeop store64ByteAtomic;
-:st64bv Rs_GPR64, Rn_GPR64, [Rt_GPR64xsp]
-is b_2131=0x7c1 & Rs_GPR64 & b_1015=0x2c & Rn_GPR64 & Rt_GPR64xsp {
-	*Rt_GPR64xsp = Rn_GPR64;
-	Rs_GPR64 = store64ByteAtomic(Rn_GPR64, Rt_GPR64xsp);
+:st64bv Rs_GPR64, LS64Regs, [Rn_GPR64xsp]
+is b_2131=0x7c1 & Rs_GPR64 & b_1015=0x2c & LS64Regs & Rn_GPR64xsp {
+	local data:64 = LS64Regs;
+	*:64 Rn_GPR64xsp = data;
+	Rs_GPR64 = store64ByteAtomic(data, Rn_GPR64xsp);
 }
 
 
 # C6.2.294 ST64BV0 page C6-1816 line 107284 MATCH xf820a000/mask=xffe0fc00
 # CONSTRUCT xf820a000/mask=xffe0fc00 MATCHED 1 DOCUMENTED OPCODES
 
-:st64bv0
-is b_2131=0b11111000001 & Rs_GPR64 & b_1015=0x28 & Rn_GPR64 & Rt_GPR64xsp {
-	local st64bv_addr:8 = (Rt_GPR64xsp & 0xffff0000) | (accdata & 0xffff);
-	*st64bv_addr = Rn_GPR64;
-	Rs_GPR64 = store64ByteAtomic(Rn_GPR64, st64bv_addr);
+:st64bv0 Rs_GPR64, LS64Regs, [Rn_GPR64xsp]
+is b_2131=0b11111000001 & Rs_GPR64 & b_1015=0x28 & LS64Regs & Rn_GPR64xsp {
+	local data:64 = LS64Regs;
+@if DATA_ENDIAN == "little"
+	data[0,32] = accdata[0,32];
+@else
+	data[448,32] = accdata[0,32];
+@endif
+	*:64 Rn_GPR64xsp = data;
+	Rs_GPR64 = store64ByteAtomic(data, Rn_GPR64xsp);
 }
 
 
