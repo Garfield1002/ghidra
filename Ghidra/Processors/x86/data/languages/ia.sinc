@@ -2099,7 +2099,7 @@ macro unpackeflags(tmp) {
 
 macro packflags(tmp) {
   tmp=       (0x4000 * zext(NT&1))
-#                | (0x1000 * zext(IOPL&1))
+                | (0x1000 * zext(IOPL&3)) | 0x0002
                 | (0x0800 * zext(OF&1))
                 | (0x0400 * zext(DF&1)) | (0x0200 * zext(IF&1))   | (0x0100 * zext(TF&1))
                 | (0x0080 * zext(SF&1)) | (0x0040 * zext(ZF&1))   | (0x0010 * zext(AF&1))
