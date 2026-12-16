@@ -1771,14 +1771,20 @@ define pcodeop vpcmpeqd_avx ;
 define pcodeop vpcmpestri_avx ;
 :VPCMPESTRI XmmReg1, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W0); byte=0x61 & check_ECX_dest; XmmReg1 ... & XmmReg2_m128; imm8
 {
-	ECX = vpcmpestri_avx( XmmReg1, XmmReg2_m128, imm8:1, EAX, EDX );
+	local src:16 = XmmReg2_m128;
+	local strFlags:2 = pcmpestr_flags(XmmReg1, src, imm8:1, EAX, EDX);
+	setPcmpStrFlags(strFlags);
+	ECX = vpcmpestri_avx( XmmReg1, src, imm8:1, EAX, EDX );
 	build check_ECX_dest;
 }
 
 @ifdef IA64
 :VPCMPESTRI XmmReg1, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1); byte=0x61 & check_ECX_dest; XmmReg1 ... & XmmReg2_m128; imm8
 {
-	ECX = vpcmpestri_avx( XmmReg1, XmmReg2_m128, imm8:1, RAX, RDX );
+	local src:16 = XmmReg2_m128;
+	local strFlags:2 = pcmpestr_flags(XmmReg1, src, imm8:1, RAX, RDX);
+	setPcmpStrFlags(strFlags);
+	ECX = vpcmpestri_avx( XmmReg1, src, imm8:1, RAX, RDX );
 	build check_ECX_dest;
 }
 @endif
@@ -1787,13 +1793,19 @@ define pcodeop vpcmpestri_avx ;
 define pcodeop vpcmpestrm_avx ;
 :VPCMPESTRM XmmReg1, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W0); byte=0x60; XmmReg1 ... & XmmReg2_m128; imm8
 {
-	XMM0 = vpcmpestrm_avx( XmmReg1, XmmReg2_m128, imm8:1, EAX, EDX );
+	local src:16 = XmmReg2_m128;
+	local strFlags:2 = pcmpestr_flags(XmmReg1, src, imm8:1, EAX, EDX);
+	setPcmpStrFlags(strFlags);
+	XMM0 = vpcmpestrm_avx( XmmReg1, src, imm8:1, EAX, EDX );
 }
 
 @ifdef IA64
 :VPCMPESTRM XmmReg1, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1); byte=0x60; XmmReg1 ... & XmmReg2_m128; imm8
 {
-	XMM0 = vpcmpestrm_avx( XmmReg1, XmmReg2_m128, imm8:1, RAX, RDX );
+	local src:16 = XmmReg2_m128;
+	local strFlags:2 = pcmpestr_flags(XmmReg1, src, imm8:1, RAX, RDX);
+	setPcmpStrFlags(strFlags);
+	XMM0 = vpcmpestrm_avx( XmmReg1, src, imm8:1, RAX, RDX );
 }
 @endif
 
@@ -1833,7 +1845,10 @@ define pcodeop vpcmpgtq_avx ;
 define pcodeop vpcmpistri_avx ;
 :VPCMPISTRI XmmReg1, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_WIG); byte=0x63 & check_ECX_dest; XmmReg1 ... & XmmReg2_m128; imm8
 {
-	ECX = vpcmpistri_avx( XmmReg1, XmmReg2_m128, imm8:1 );
+	local src:16 = XmmReg2_m128;
+	local strFlags:2 = pcmpistr_flags(XmmReg1, src, imm8:1);
+	setPcmpStrFlags(strFlags);
+	ECX = vpcmpistri_avx( XmmReg1, src, imm8:1 );
 	build check_ECX_dest;
 }
 
@@ -1841,7 +1856,10 @@ define pcodeop vpcmpistri_avx ;
 define pcodeop vpcmpistrm_avx ;
 :VPCMPISTRM XmmReg1, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_WIG); byte=0x62; XmmReg1 ... & XmmReg2_m128; imm8
 {
-	XMM0 = vpcmpistrm_avx( XmmReg1, XmmReg2_m128, imm8:1 );
+	local src:16 = XmmReg2_m128;
+	local strFlags:2 = pcmpistr_flags(XmmReg1, src, imm8:1);
+	setPcmpStrFlags(strFlags);
+	XMM0 = vpcmpistrm_avx( XmmReg1, src, imm8:1 );
 }
 
 # PEXTRB/PEXTRD/PEXTRQ 4-274 PAGE 1394 LINE 72322
