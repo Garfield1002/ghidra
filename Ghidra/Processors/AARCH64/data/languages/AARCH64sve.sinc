@@ -1062,10 +1062,10 @@ is sve_b_1831=0b00000101110000 & sve_imm13_0517 & sve_zd_0004 & sve_decode_bit_m
 # ALIASEDBY EOR <Zdn>.<T>, <Zdn>.<T>, #(-<const> - 1) if Never
 # PATTERN x05400000/mask=xfffc0000
 
-:eon Zd.T_imm13, Zd.T_imm13_2, "#"^sve_decode_bit_mask
+:eor Zd.T_imm13, Zd.T_imm13_2, "#"^sve_decode_bit_mask
 is sve_b_2431=0b00000101 & sve_b_23=0 & sve_b_22=1 & sve_b_1821=0b0000 & sve_imm13_0517 & sve_zdn_0004 & sve_decode_bit_mask & Zd.T_imm13 & Zd.T_imm13_2
 {
-	Zd.T_imm13 = SVE_eon(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask:1);
+	Zd.T_imm13 = SVE_eor(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask:1);
 }
 
 # eor_p_p_pp.xml: EOR, EORS (predicates) variant Flag setting
@@ -4848,10 +4848,10 @@ is sve_b_2431=0b00000100 & sve_size_2223 & sve_b_1921=0b011 & sve_b_1718=0b11 & 
 # ALIASEDBY ORR <Zdn>.<T>, <Zdn>.<T>, #(-<const> - 1) if Never
 # PATTERN x05000000/mask=xfffc0000
 
-:orn Zd.T_imm13, Zd.T_imm13_2, "#"^sve_decode_bit_mask
+:orr Zd.T_imm13, Zd.T_imm13_2, "#"^sve_decode_bit_mask
 is sve_b_2431=0b00000101 & sve_b_23=0 & sve_b_22=0 & sve_b_1821=0b0000 & sve_imm13_0517 & sve_zdn_0004 & sve_decode_bit_mask & Zd.T_imm13 & Zd.T_imm13_2
 {
-	Zd.T_imm13 = SVE_orn(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask:1);
+	Zd.T_imm13 = SVE_orr(Zd.T_imm13, Zd.T_imm13_2, sve_decode_bit_mask:1);
 }
 
 # orn_p_p_pp.xml: ORN, ORNS (predicates) variant Flag setting
