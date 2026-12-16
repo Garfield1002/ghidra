@@ -21165,10 +21165,10 @@ is b_3131=0 & q=1 & u=0 & b_2428=0xf & b_2023=0x1 & Imm_shr_imm16 & b_1115=0x12 
 # AUNIT --inst x5f089400/mask=xfff8fc00 --status nopcodeop --comment "nointsat"
 # Scalar variant when immh=0001 Va=FPR16 Vb=FPR8 imm=Imm_shr_imm8 bb=b_1922 aa=0b0001
 
-:sqshrn Rd_FPR8, Rd_FPR16, Imm_shr_imm8
-is b_2331=0b010111110 & b_1922=0b0001 & b_1015=0b100101 & Rd_FPR8 & Rd_FPR16 & Imm_shr_imm8 & Zd
+:sqshrn Rd_FPR8, Rn_FPR16, Imm_shr_imm8
+is b_2331=0b010111110 & b_1922=0b0001 & b_1015=0b100101 & Rd_FPR8 & Rn_FPR16 & Imm_shr_imm8 & Zd
 {
-	Rd_FPR8 = NEON_sqshrn(Rd_FPR8, Rd_FPR16, Imm_shr_imm8:1);
+	Rd_FPR8 = NEON_sqshrn(Rd_FPR8, Rn_FPR16, Imm_shr_imm8:1);
 }
 
 # C7.2.305 SQSHRN, SQSHRN2 page C7-2706 line 157972 MATCH x5f009400/mask=xff80fc00
@@ -21177,10 +21177,10 @@ is b_2331=0b010111110 & b_1922=0b0001 & b_1015=0b100101 & Rd_FPR8 & Rd_FPR16 & I
 # AUNIT --inst x5f109400/mask=xfff0fc00 --status nopcodeop --comment "nointsat"
 # Scalar variant when immh=001x Va=FPR32 Vb=FPR16 imm=Imm_shr_imm16 bb=b_2022 aa=0b001
 
-:sqshrn Rd_FPR16, Rd_FPR32, Imm_shr_imm16
-is b_2331=0b010111110 & b_2022=0b001 & b_1015=0b100101 & Rd_FPR16 & Rd_FPR32 & Imm_shr_imm16 & Zd
+:sqshrn Rd_FPR16, Rn_FPR32, Imm_shr_imm16
+is b_2331=0b010111110 & b_2022=0b001 & b_1015=0b100101 & Rd_FPR16 & Rn_FPR32 & Imm_shr_imm16 & Zd
 {
-	Rd_FPR16 = NEON_sqshrn(Rd_FPR16, Rd_FPR32, Imm_shr_imm16:1);
+	Rd_FPR16 = NEON_sqshrn(Rd_FPR16, Rn_FPR32, Imm_shr_imm16:1);
 }
 
 # C7.2.305 SQSHRN, SQSHRN2 page C7-2706 line 157972 MATCH x5f009400/mask=xff80fc00
@@ -21189,10 +21189,10 @@ is b_2331=0b010111110 & b_2022=0b001 & b_1015=0b100101 & Rd_FPR16 & Rd_FPR32 & I
 # AUNIT --inst x5f209400/mask=xffe0fc00 --status nopcodeop --comment "nointsat"
 # Scalar variant when immh=01xx Va=FPR64 Vb=FPR32 imm=Imm_shr_imm32 bb=b_2122 aa=0b01
 
-:sqshrn Rd_FPR32, Rd_FPR64, Imm_shr_imm32
-is b_2331=0b010111110 & b_2122=0b01 & b_1015=0b100101 & Rd_FPR32 & Rd_FPR64 & Imm_shr_imm32 & Zd
+:sqshrn Rd_FPR32, Rn_FPR64, Imm_shr_imm32
+is b_2331=0b010111110 & b_2122=0b01 & b_1015=0b100101 & Rd_FPR32 & Rn_FPR64 & Imm_shr_imm32 & Zd
 {
-	Rd_FPR32 = NEON_sqshrn(Rd_FPR32, Rd_FPR64, Imm_shr_imm32:1);
+	Rd_FPR32 = NEON_sqshrn(Rd_FPR32, Rn_FPR64, Imm_shr_imm32:1);
 }
 
 # C7.2.306 SQSHRUN, SQSHRUN2 page C7-2709 line 158157 MATCH x2f008400/mask=xbf80fc00
@@ -21267,10 +21267,10 @@ is b_3131=0 & q=1 & u=1 & b_2428=0xf & b_2023=0x1 & Imm_shr_imm16 & b_1115=0x10 
 # AUNIT --inst x7f088400/mask=xfff8fc00 --status nopcodeop --comment "nointsat"
 # Scalar variant when immh=0001 Va=FPR16 Vb=FPR8 imm=Imm_shr_imm8 bb=b_1922 aa=0b0001
 
-:sqshrun Rd_FPR8, Rd_FPR16, Imm_shr_imm8
-is b_2331=0b011111110 & b_1922=0b0001 & b_1015=0b100001 & Rd_FPR8 & Rd_FPR16 & Imm_shr_imm8 & Zd
+:sqshrun Rd_FPR8, Rn_FPR16, Imm_shr_imm8
+is b_2331=0b011111110 & b_1922=0b0001 & b_1015=0b100001 & Rd_FPR8 & Rn_FPR16 & Imm_shr_imm8 & Zd
 {
-	Rd_FPR8 = NEON_sqshrun(Rd_FPR8, Rd_FPR16, Imm_shr_imm8:1);
+	Rd_FPR8 = NEON_sqshrun(Rd_FPR8, Rn_FPR16, Imm_shr_imm8:1);
 }
 
 # C7.2.306 SQSHRUN, SQSHRUN2 page C7-2709 line 158157 MATCH x7f008400/mask=xff80fc00
@@ -21279,10 +21279,10 @@ is b_2331=0b011111110 & b_1922=0b0001 & b_1015=0b100001 & Rd_FPR8 & Rd_FPR16 & I
 # AUNIT --inst x7f108400/mask=xfff0fc00 --status nopcodeop --comment "nointsat"
 # Scalar variant when immh=001x Va=FPR32 Vb=FPR16 imm=Imm_shr_imm16 bb=b_2022 aa=0b001
 
-:sqshrun Rd_FPR16, Rd_FPR32, Imm_shr_imm16
-is b_2331=0b011111110 & b_2022=0b001 & b_1015=0b100001 & Rd_FPR16 & Rd_FPR32 & Imm_shr_imm16 & Zd
+:sqshrun Rd_FPR16, Rn_FPR32, Imm_shr_imm16
+is b_2331=0b011111110 & b_2022=0b001 & b_1015=0b100001 & Rd_FPR16 & Rn_FPR32 & Imm_shr_imm16 & Zd
 {
-	Rd_FPR16 = NEON_sqshrun(Rd_FPR16, Rd_FPR32, Imm_shr_imm16:1);
+	Rd_FPR16 = NEON_sqshrun(Rd_FPR16, Rn_FPR32, Imm_shr_imm16:1);
 }
 
 # C7.2.306 SQSHRUN, SQSHRUN2 page C7-2709 line 158157 MATCH x7f008400/mask=xff80fc00
@@ -21291,10 +21291,10 @@ is b_2331=0b011111110 & b_2022=0b001 & b_1015=0b100001 & Rd_FPR16 & Rd_FPR32 & I
 # AUNIT --inst x7f208400/mask=xffe0fc00 --status nopcodeop --comment "nointsat"
 # Scalar variant when immh=01xx Va=FPR64 Vb=FPR32 imm=Imm_shr_imm32 bb=b_2122 aa=0b01
 
-:sqshrun Rd_FPR32, Rd_FPR64, Imm_shr_imm32
-is b_2331=0b011111110 & b_2122=0b01 & b_1015=0b100001 & Rd_FPR32 & Rd_FPR64 & Imm_shr_imm32 & Zd
+:sqshrun Rd_FPR32, Rn_FPR64, Imm_shr_imm32
+is b_2331=0b011111110 & b_2122=0b01 & b_1015=0b100001 & Rd_FPR32 & Rn_FPR64 & Imm_shr_imm32 & Zd
 {
-	Rd_FPR32 = NEON_sqshrun(Rd_FPR32, Rd_FPR64, Imm_shr_imm32:1);
+	Rd_FPR32 = NEON_sqshrun(Rd_FPR32, Rn_FPR64, Imm_shr_imm32:1);
 }
 
 # C7.2.307 SQSUB page C7-2712 line 158339 MATCH x5e202c00/mask=xff20fc00
