@@ -931,6 +931,9 @@ public class FloatFormat {
 	public BigInteger opEqual(BigInteger a, BigInteger b) { // a == b
 		BigFloat fa = decodeBigFloat(a);
 		BigFloat fb = decodeBigFloat(b);
+		if (fa.isZero() && fb.isZero()) {
+			return BigInteger.ONE;
+		}
 		if (fa.isNaN() || fb.isNaN()) {
 			return BigInteger.ZERO;
 		}
@@ -948,6 +951,9 @@ public class FloatFormat {
 	public BigInteger opNotEqual(BigInteger a, BigInteger b) { // a != b
 		BigFloat fa = decodeBigFloat(a);
 		BigFloat fb = decodeBigFloat(b);
+		if (fa.isZero() && fb.isZero()) {
+			return BigInteger.ZERO;
+		}
 		if (fa.isNaN() || fb.isNaN()) {
 			return BigInteger.ONE;
 		}
@@ -965,6 +971,9 @@ public class FloatFormat {
 	public BigInteger opLess(BigInteger a, BigInteger b) { // a < b
 		BigFloat fa = decodeBigFloat(a);
 		BigFloat fb = decodeBigFloat(b);
+		if (fa.isZero() && fb.isZero()) {
+			return BigInteger.ZERO;
+		}
 		BigInteger res = (fa.compareTo(fb) < 0) ? BigInteger.ONE : BigInteger.ZERO;
 		return res;
 	}
@@ -979,6 +988,9 @@ public class FloatFormat {
 	public BigInteger opLessEqual(BigInteger a, BigInteger b) { // a <= b
 		BigFloat fa = decodeBigFloat(a);
 		BigFloat fb = decodeBigFloat(b);
+		if (fa.isZero() && fb.isZero()) {
+			return BigInteger.ONE;
+		}
 		BigInteger res = (fa.compareTo(fb) <= 0) ? BigInteger.ONE : BigInteger.ZERO;
 		return res;
 	}
