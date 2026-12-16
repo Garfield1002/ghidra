@@ -16897,11 +16897,11 @@ is b_2131=0b11001110010 & b_1415=0b10 & b_1011=0b10 & Rd_VPR128.4S & Rn_VPR128.4
 # SMACRO(pseudo) ARG1 ARG2 ARG3 &=NEON_sm3tt2b/3@4
 # AUNIT --inst xce408c00/mask=xffe0cc00 --status noqemu
 
-:sm3tt2b Rd_VPR128.S, Rn_VPR128.S, Re_VPR128.S.sm3imm2
-is b_2131=0b11001110010 & b_1415=0b10 & b_1011=0b11 & Rd_VPR128.S & Rn_VPR128.S & Re_VPR128.S.sm3imm2 & Re_VPR128.S & sm3imm2 & Zd
+:sm3tt2b Rd_VPR128.4S, Rn_VPR128.4S, Re_VPR128.S.sm3imm2
+is b_2131=0b11001110010 & b_1415=0b10 & b_1011=0b11 & Rd_VPR128.4S & Rn_VPR128.4S & Re_VPR128.S.sm3imm2 & Re_VPR128.S & sm3imm2 & Zd
 {
 	local tmp1:4 = SIMD_PIECE(Re_VPR128.S, sm3imm2:1);
-	Rd_VPR128.S = NEON_sm3tt2b(Rd_VPR128.S, Rn_VPR128.S, tmp1, 4:1);
+	Rd_VPR128.4S = NEON_sm3tt2b(Rd_VPR128.4S, Rn_VPR128.4S, tmp1, 4:1);
 }
 
 # C7.2.266 SM4E page C7-2608 line 152315 MATCH xcec08400/mask=xfffffc00
