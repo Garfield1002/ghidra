@@ -5,6 +5,18 @@
 @include "riscv.rv32a.sinc"
 @include "riscv.rv32m.sinc"
 @include "riscv.rv32b.sinc"
+
+# Zicond conditional zero instructions
+:czero.eqz rd, rs1, rs2 is op0006=0x33 & funct3=5 & funct7=7 & rd & rs1 & rs2
+{
+	rd = rs1 * zext(rs2 != 0);
+}
+
+:czero.nez rd, rs1, rs2 is op0006=0x33 & funct3=7 & funct7=7 & rd & rs1 & rs2
+{
+	rd = rs1 * zext(rs2 == 0);
+}
+
 @include "riscv.rv32p.sinc"
 @include "riscv.rv32k.sinc"
 
