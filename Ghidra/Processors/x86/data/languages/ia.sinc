@@ -1977,6 +1977,13 @@ macro push44(x) {
   *:4 $(STACKPTR) = mysave;
 }
 
+macro pushseg24(x) {
+  mysave:2 = x;
+  SP = SP - 4;
+  tmp:$(SIZE) = segment(SS,SP);
+  *:2 tmp = mysave;
+}
+
 macro pushseg44(x) {
   mysave:2 = x;
   $(STACKPTR) = $(STACKPTR) - 4;
@@ -2041,6 +2048,12 @@ macro pop42(x) {
 macro pop44(x) {
   x = *:4 $(STACKPTR);
   ESP = ESP + 4;
+}
+
+macro popseg24(x) {
+  tmp:$(SIZE) = segment(SS,SP);
+  x = *:2 tmp;
+  SP = SP + 4;
 }
 
 macro popseg44(x) {
@@ -4333,19 +4346,29 @@ define pcodeop pconfig;
 :POP Rmr64      is $(LONGMODE_ON) & vexMode=0 &            row=5 & page=1 & Rmr64       { local val:8 = 0; pop88(val); Rmr64 = val; }
 @endif
 
-:POP DS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0x1f & DS              { pop22(DS); }
-:POP DS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0x1f & DS              { popseg44(DS); }
-:POP ES         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0x7 & ES               { pop22(ES); }
-:POP ES         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0x7 & ES               { popseg44(ES); }
-:POP SS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0x17 & SS              { pop22(SS); }
-:POP SS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0x17 & SS              { popseg44(SS); }
-:POP FS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0xf; byte=0xa1 & FS    { pop22(FS); }
-:POP FS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0xf; byte=0xa1 & FS    { popseg44(FS); }
+:POP DS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0x1f & DS              { pop22(DS); }
+:POP DS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0x1f & DS              { popseg24(DS); }
+:POP DS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0x1f & DS              { pop42(DS); }
+:POP DS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0x1f & DS              { popseg44(DS); }
+:POP ES         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0x7 & ES               { pop22(ES); }
+:POP ES         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0x7 & ES               { popseg24(ES); }
+:POP ES         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0x7 & ES               { pop42(ES); }
+:POP ES         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0x7 & ES               { popseg44(ES); }
+:POP SS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0x17 & SS              { pop22(SS); }
+:POP SS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0x17 & SS              { popseg24(SS); }
+:POP SS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0x17 & SS              { pop42(SS); }
+:POP SS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0x17 & SS              { popseg44(SS); }
+:POP FS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0xf; byte=0xa1 & FS    { pop22(FS); }
+:POP FS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0xf; byte=0xa1 & FS    { popseg24(FS); }
+:POP FS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0xf; byte=0xa1 & FS    { pop42(FS); }
+:POP FS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0xf; byte=0xa1 & FS    { popseg44(FS); }
 @ifdef IA64
 :POP FS         is $(LONGMODE_ON) & vexMode=0 & addrsize=2 & byte=0xf; byte=0xa1 & FS    { popseg88(FS); }
 @endif
-:POP GS         is vexMode=0 & addrsize=0 & byte=0xf; byte=0xa9 & GS    { pop22(GS); }
-:POP GS         is vexMode=0 & addrsize=1 & byte=0xf; byte=0xa9 & GS    { popseg44(GS); }
+:POP GS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0xf; byte=0xa9 & GS    { pop22(GS); }
+:POP GS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0xf; byte=0xa9 & GS    { popseg24(GS); }
+:POP GS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0xf; byte=0xa9 & GS    { pop42(GS); }
+:POP GS         is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0xf; byte=0xa9 & GS    { popseg44(GS); }
 @ifdef IA64
 :POP GS         is $(LONGMODE_ON) & vexMode=0 & addrsize=2 & byte=0xf; byte=0xa9 & GS    { popseg88(GS); }
 @endif
@@ -4417,22 +4440,34 @@ define pcodeop ptwrite;
 :PUSH simm32_64    is $(LONGMODE_ON) & vexMode=0 &            byte=0x68; simm32_64    { tmp:8=simm32_64; push88(tmp); }
 @endif
 
-:PUSH CS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0xe & CS               { push22(CS); }
-:PUSH CS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0xe & CS               { pushseg44(CS); }
-:PUSH SS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0x16 & SS              { push22(SS); }
-:PUSH SS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0x16 & SS              { pushseg44(SS); }
-:PUSH DS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0x1e & DS              { push22(DS); }
-:PUSH DS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0x1e & DS              { pushseg44(DS); }
-:PUSH ES        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0x6 & ES               { push22(ES); }
-:PUSH ES        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0x6 & ES               { pushseg44(ES); }
-:PUSH FS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0xf; byte=0xa0 & FS        { push22(FS); }
-:PUSH FS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0xf; byte=0xa0 & FS        { pushseg44(FS); }
+:PUSH CS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0xe & CS               { push22(CS); }
+:PUSH CS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0xe & CS               { pushseg24(CS); }
+:PUSH CS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0xe & CS               { push42(CS); }
+:PUSH CS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0xe & CS               { pushseg44(CS); }
+:PUSH SS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0x16 & SS              { push22(SS); }
+:PUSH SS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0x16 & SS              { pushseg24(SS); }
+:PUSH SS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0x16 & SS              { push42(SS); }
+:PUSH SS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0x16 & SS              { pushseg44(SS); }
+:PUSH DS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0x1e & DS              { push22(DS); }
+:PUSH DS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0x1e & DS              { pushseg24(DS); }
+:PUSH DS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0x1e & DS              { push42(DS); }
+:PUSH DS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0x1e & DS              { pushseg44(DS); }
+:PUSH ES        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0x6 & ES               { push22(ES); }
+:PUSH ES        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0x6 & ES               { pushseg24(ES); }
+:PUSH ES        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0x6 & ES               { push42(ES); }
+:PUSH ES        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0x6 & ES               { pushseg44(ES); }
+:PUSH FS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0xf; byte=0xa0 & FS        { push22(FS); }
+:PUSH FS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0xf; byte=0xa0 & FS        { pushseg24(FS); }
+:PUSH FS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0xf; byte=0xa0 & FS        { push42(FS); }
+:PUSH FS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0xf; byte=0xa0 & FS        { pushseg44(FS); }
 @ifdef IA64
 :PUSH FS        is $(LONGMODE_ON) & vexMode=0 & opsize=0 & byte=0xf; byte=0xa0 & FS        { push82(FS); }
 :PUSH FS        is $(LONGMODE_ON) & vexMode=0 &            byte=0xf; byte=0xa0 & FS        { pushseg88(FS); }
 @endif
-:PUSH GS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & byte=0xf; byte=0xa8 & GS        { push22(GS); }
-:PUSH GS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & byte=0xf; byte=0xa8 & GS        { pushseg44(GS); }
+:PUSH GS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=0 & byte=0xf; byte=0xa8 & GS        { push22(GS); }
+:PUSH GS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=0 & opsize=1 & byte=0xf; byte=0xa8 & GS        { pushseg24(GS); }
+:PUSH GS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=0 & byte=0xf; byte=0xa8 & GS        { push42(GS); }
+:PUSH GS        is $(LONGMODE_OFF) & vexMode=0 & addrsize=1 & opsize=1 & byte=0xf; byte=0xa8 & GS        { pushseg44(GS); }
 @ifdef IA64
 :PUSH GS        is $(LONGMODE_ON) & vexMode=0 & opsize=0 & byte=0xf; byte=0xa8 & GS        { push82(GS); }
 :PUSH GS        is $(LONGMODE_ON) & vexMode=0 &            byte=0xf; byte=0xa8 & GS        { pushseg88(GS); }
