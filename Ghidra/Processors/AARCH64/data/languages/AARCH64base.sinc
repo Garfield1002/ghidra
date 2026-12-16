@@ -5468,7 +5468,7 @@ is size.ldstr & b_2129=0xee & Rs_GPR64 & b_1415 <3 & setPhase & setType & Rn_GPR
 # C6.2.276 SETP, SETM, SETE page C6-1780 line 105072 MATCH x19c00400/mask=x3fe03c00
 # CONSTRUCT x19c00400/mask=x3fe03c00 MATCHED 5 DOCUMENTED OPCODES
 define pcodeop memorySet;
-:setp^setPhase^setType [Rd_GPR64]!, Rn_GPR64!, Rs_GPR64
+:set^setPhase^setType [Rd_GPR64]!, Rn_GPR64!, Rs_GPR64
 is size.ldstr & b_2129=0xce & Rs_GPR64 & b_1415 <3 & setPhase & setType & Rn_GPR64 & Rd_GPR64 {
 	memorySet(Rd_GPR64, Rn_GPR64, Rs_GPR64, setPhase, setType);
 }
