@@ -8464,12 +8464,12 @@ is b_31=0 & b_30=1 & b_2129=0b001110010 & b_1015=0b000011 & Rd_VPR128.8H & Rn_VP
 # AUNIT --inst x0f800000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 2S when Q = 0
 
-:fmlal Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=0 & b_2329=0b0011111 & b_22=0 & b_1215=0b0000 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlal Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=0 & b_2329=0b0011111 & b_22=0 & b_1215=0b0000 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPS1 = Rn_VPR64[0,32];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPS2 = TMPS1 f* tmp2 on lane size 2
 	TMPS2[0,16] = TMPS1[0,16] f* tmp2;
 	TMPS2[16,16] = TMPS1[16,16] f* tmp2;
@@ -8489,12 +8489,12 @@ is b_31=0 & b_30=0 & b_2329=0b0011111 & b_22=0 & b_1215=0b0000 & b_10=0 & Re_VPR
 # AUNIT --inst x4f800000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 4S when Q = 1
 
-:fmlal Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=1 & b_2329=0b0011111 & b_22=0 & b_1215=0b0000 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlal Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=1 & b_2329=0b0011111 & b_22=0 & b_1215=0b0000 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPD1 = Rn_VPR128[0,64];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPD2 = TMPD1 f* tmp2 on lane size 2
 	TMPD2[0,16] = TMPD1[0,16] f* tmp2;
 	TMPD2[16,16] = TMPD1[16,16] f* tmp2;
@@ -8520,12 +8520,12 @@ is b_31=0 & b_30=1 & b_2329=0b0011111 & b_22=0 & b_1215=0b0000 & b_10=0 & Re_VPR
 # AUNIT --inst x2f808000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 2S when Q = 0
 
-:fmlal2 Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=0 & b_2329=0b1011111 & b_22=0 & b_1215=0b1000 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlal2 Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=0 & b_2329=0b1011111 & b_22=0 & b_1215=0b1000 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPS1 = Rn_VPR64[32,32];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPS2 = TMPS1 f* tmp2 on lane size 2
 	TMPS2[0,16] = TMPS1[0,16] f* tmp2;
 	TMPS2[16,16] = TMPS1[16,16] f* tmp2;
@@ -8545,12 +8545,12 @@ is b_31=0 & b_30=0 & b_2329=0b1011111 & b_22=0 & b_1215=0b1000 & b_10=0 & Re_VPR
 # AUNIT --inst x6f808000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 4S when Q = 1
 
-:fmlal2 Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=1 & b_2329=0b1011111 & b_22=0 & b_1215=0b1000 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlal2 Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=1 & b_2329=0b1011111 & b_22=0 & b_1215=0b1000 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPD1 = Rn_VPR128[64,64];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPD2 = TMPD1 f* tmp2 on lane size 2
 	TMPD2[0,16] = TMPD1[0,16] f* tmp2;
 	TMPD2[16,16] = TMPD1[16,16] f* tmp2;
@@ -8954,12 +8954,12 @@ is b_31=0 & b_30=1 & b_2129=0b001110110 & b_1015=0b000011 & Rd_VPR128.8H & Rn_VP
 # AUNIT --inst x0f804000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 2S when Q = 0
 
-:fmlsl Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=0 & b_2329=0b0011111 & b_22=0 & b_1215=0b0100 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlsl Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=0 & b_2329=0b0011111 & b_22=0 & b_1215=0b0100 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPS1 = Rn_VPR64[0,32];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPS2 = TMPS1 f* tmp2 on lane size 2
 	TMPS2[0,16] = TMPS1[0,16] f* tmp2;
 	TMPS2[16,16] = TMPS1[16,16] f* tmp2;
@@ -8979,12 +8979,12 @@ is b_31=0 & b_30=0 & b_2329=0b0011111 & b_22=0 & b_1215=0b0100 & b_10=0 & Re_VPR
 # AUNIT --inst x4f804000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 4S when Q = 1
 
-:fmlsl Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=1 & b_2329=0b0011111 & b_22=0 & b_1215=0b0100 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlsl Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=1 & b_2329=0b0011111 & b_22=0 & b_1215=0b0100 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPD1 = Rn_VPR128[0,64];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPD2 = TMPD1 f* tmp2 on lane size 2
 	TMPD2[0,16] = TMPD1[0,16] f* tmp2;
 	TMPD2[16,16] = TMPD1[16,16] f* tmp2;
@@ -9010,12 +9010,12 @@ is b_31=0 & b_30=1 & b_2329=0b0011111 & b_22=0 & b_1215=0b0100 & b_10=0 & Re_VPR
 # AUNIT --inst x2f80c000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 2S when Q = 0
 
-:fmlsl2 Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=0 & b_2329=0b1011111 & b_22=0 & b_1215=0b1100 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlsl2 Rd_VPR64.2S, vRn_VPR64^".2H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=0 & b_2329=0b1011111 & b_22=0 & b_1215=0b1100 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR64.2S & vRn_VPR64 & Rn_VPR64 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPS1 = Rn_VPR64[32,32];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPS2 = TMPS1 f* tmp2 on lane size 2
 	TMPS2[0,16] = TMPS1[0,16] f* tmp2;
 	TMPS2[16,16] = TMPS1[16,16] f* tmp2;
@@ -9035,12 +9035,12 @@ is b_31=0 & b_30=0 & b_2329=0b1011111 & b_22=0 & b_1215=0b1100 & b_10=0 & Re_VPR
 # AUNIT --inst x6f80c000/mask=xffc0f400 --rand sfp --status noqemu --comment "ext nofpround"
 # SIMD 4S when Q = 1
 
-:fmlsl2 Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.vIndexHLM
-is b_31=0 & b_30=1 & b_2329=0b1011111 & b_22=0 & b_1215=0b1100 & b_10=0 & Re_VPR128Lo.H & vIndexHLM & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.vIndexHLM & Zd
+:fmlsl2 Rd_VPR128.4S, vRn_VPR128^".4H", Re_VPR128Lo.H.fmlIndex
+is b_31=0 & b_30=1 & b_2329=0b1011111 & b_22=0 & b_1215=0b1100 & b_10=0 & Re_VPR128Lo.H & fmlIndex & Rd_VPR128.4S & vRn_VPR128 & Rn_VPR128 & Re_VPR128Lo.H.fmlIndex & Zd
 {
 	TMPD1 = Rn_VPR128[64,64];
-	# simd element Re_VPR128Lo.H[vIndexHLM] lane size 2
-	local tmp2:2 = Re_VPR128Lo.H.vIndexHLM;
+	# simd element Re_VPR128Lo.H[fmlIndex] lane size 2
+	local tmp2:2 = Re_VPR128Lo.H.fmlIndex;
 	# simd infix TMPD2 = TMPD1 f* tmp2 on lane size 2
 	TMPD2[0,16] = TMPD1[0,16] f* tmp2;
 	TMPD2[16,16] = TMPD1[16,16] f* tmp2;
