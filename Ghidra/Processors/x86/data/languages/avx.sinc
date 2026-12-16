@@ -736,9 +736,10 @@ define pcodeop vcvtps2pd_avx ;
 }
 
 # CVTSS2SI 3-263 PAGE 833 LINE 44835
-:VCVTSS2SI Reg32, XmmReg2_m32         is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_F3) & $(VEX_0F) & $(VEX_W0); byte=0x2D; Reg32 ... & XmmReg2_m32
+:VCVTSS2SI Reg32, XmmReg2_m32         is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_F3) & $(VEX_0F) & $(VEX_W0); byte=0x2D; (Reg32 & check_Reg32_dest) ... & XmmReg2_m32
 {
 	Reg32 = trunc(round(XmmReg2_m32[0,32]));
+	build check_Reg32_dest;
 }
 
 # CVTSS2SI 3-263 PAGE 833 LINE 44837
@@ -799,9 +800,10 @@ define pcodeop vcvtps2pd_avx ;
 }
 
 # CVTTSD2SI 3-274 PAGE 844 LINE 45379
-:VCVTTSD2SI Reg32, XmmReg2_m64        is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_F2) & $(VEX_0F) & $(VEX_W0); byte=0x2C; Reg32 ... & XmmReg2_m64
+:VCVTTSD2SI Reg32, XmmReg2_m64        is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_F2) & $(VEX_0F) & $(VEX_W0); byte=0x2C; (Reg32 & check_Reg32_dest) ... & XmmReg2_m64
 {
 	Reg32 = trunc(XmmReg2_m64[0,64]);
+	build check_Reg32_dest;
 }
 
 # CVTTSD2SI 3-274 PAGE 844 LINE 45382
@@ -814,9 +816,10 @@ define pcodeop vcvtps2pd_avx ;
 @endif
 
 # CVTTSS2SI 3-276 PAGE 846 LINE 45473
-:VCVTTSS2SI Reg32, XmmReg2_m32        is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_F3) & $(VEX_0F) & $(VEX_W0); byte=0x2C; Reg32 ... & XmmReg2_m32
+:VCVTTSS2SI Reg32, XmmReg2_m32        is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_F3) & $(VEX_0F) & $(VEX_W0); byte=0x2C; (Reg32 & check_Reg32_dest) ... & XmmReg2_m32
 {
 	Reg32 = trunc(XmmReg2_m32[0,32]);
+	build check_Reg32_dest;
 }
 
 # CVTTSS2SI 3-276 PAGE 846 LINE 45476
