@@ -3292,6 +3292,7 @@ define pcodeop NEON_fcmla;
 define pcodeop NEON_fcmle;
 define pcodeop NEON_fcmlt;
 define pcodeop NEON_fcvtzs;
+define pcodeop NEON_bfcvt;
 define pcodeop NEON_fcvtzu;
 define pcodeop NEON_fmax;
 define pcodeop NEON_fmaxnm;
