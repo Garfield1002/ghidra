@@ -5493,7 +5493,7 @@ define pcodeop to_bcd;
     fcom(tmp); 
 }         
 
-:FCOM freg      is vexMode=0 & byte=0xD8; frow=13 & fpage=0 & freg          
+:FCOM freg      is vexMode=0 & (byte=0xD8 | byte=0xDC); frow=13 & fpage=0 & freg
 { 
     FPUInstructionPointer = inst_start;
     fcom(freg); 
@@ -5521,12 +5521,19 @@ define pcodeop to_bcd;
     fpop(); 
 }     
 
-:FCOMP freg     is vexMode=0 & byte=0xD8; frow=13 & fpage=1 & freg          
+:FCOMP freg     is vexMode=0 & (byte=0xD8 | byte=0xDC); frow=13 & fpage=1 & freg
 {
     FPUInstructionPointer = inst_start; 
     fcom(freg); 
     fpop(); 
-}              
+}
+
+:FCOMP freg     is vexMode=0 & byte=0xDE; frow=13 & fpage=0 & freg
+{
+    FPUInstructionPointer = inst_start;
+    fcom(freg);
+    fpop();
+}
 
 :FCOMP          is vexMode=0 & byte=0xD8; byte=0xD9                 
 { 
@@ -6177,11 +6184,17 @@ define pcodeop fsin;
     fpopv(m80fp); 
 }             
 
-:FSTP freg      is vexMode=0 & byte=0xDD; frow=13 & fpage=1 & freg 
+:FSTP freg      is vexMode=0 & (byte=0xDD | byte=0xD9 | byte=0xDF); frow=13 & fpage=1 & freg
 {
     FPUInstructionPointer = inst_start;
     fpopv(freg); 
-}                    
+}
+
+:FSTP freg      is vexMode=0 & byte=0xDF; frow=13 & fpage=0 & freg
+{
+    FPUInstructionPointer = inst_start;
+    fpopv(freg);
+}
 
 :FSTCW m16      is vexMode=0 & byte=0x9B; byte=0xD9; (mod != 0b11 & reg_opcode=7) ... & m16
 {
@@ -6394,7 +6407,7 @@ define pcodeop fsin;
   FPUStatusWord = (zext(C0)<<8) | (zext(C1)<<9) | (zext(C2)<<10) | (zext(C3)<<14);
 }
                                                                     
-:FXCH freg      is vexMode=0 & byte=0xD9; frow=12 & fpage=1 & freg  
+:FXCH freg      is vexMode=0 & (byte=0xD9 | byte=0xDD | byte=0xDF); frow=12 & fpage=1 & freg
 { 
     FPUInstructionPointer = inst_start;
     local tmp = ST0; 
