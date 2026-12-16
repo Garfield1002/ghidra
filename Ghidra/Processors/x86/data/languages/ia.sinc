@@ -4242,6 +4242,7 @@ define pcodeop TaskRegister;
 @endif
 
 :NOP            is vexMode=0 & byte=0x90 & (mandover=0 | mandover=4 | mandover=1) & (rexprefix=0 | rexWRXBprefix=8 | rexWRXBprefix=0)  { }
+:NOP            is vexMode=0 & $(PRE_NO) & byte=0x0f; (byte=0x19 | byte=0x1a | byte=0x1b | byte=0x1c | byte=0x1d | byte=0x1e); reg_opcode=0 & mod=3 { }
 :NOP rm16       is vexMode=0 & mandover & opsize=0 & byte=0x0f; high5=3; rm16  ...    { }
 :NOP rm32       is vexMode=0 & mandover & opsize=1 & byte=0x0f; high5=3; rm32  ...    { }
 :NOP^"/reserved" rm16 is vexMode=0 & mandover & opsize=0 & byte=0x0f; byte=0x18; rm16 & reg_opcode_hb=1 ...    { }
