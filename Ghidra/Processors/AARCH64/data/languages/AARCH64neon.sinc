@@ -5378,10 +5378,10 @@ is b_31=0 & b_30=1 & b_2429=0b101111 & b_2223=0b01 & b_15=0 & b_12=1 & b_10=0 & 
 # 4S variant when size = 10 , Q = 1 T=VPR128.4S imm=Re_VPR128.S.vIndex i1=Re_VPR128.S i2=vIndex
 # NOTE: if size == '10' and (L == '1' || Q == '0') then ReservedValue();
 
-:fcmla Rd_VPR128.4S, Rn_VPR128.4S, Re_VPR128.S.vIndex, fcmla_rotate
-is b_31=0 & b_30=1 & b_2429=0b101111 & b_2223=0b10 & b_21=0 & b_15=0 & b_12=1 & b_10=0 & fcmla_rotate & Rd_VPR128.4S & Rn_VPR128.4S & Re_VPR128.S.vIndex & Re_VPR128.S & vIndex & Zd
+:fcmla Rd_VPR128.4S, Rn_VPR128.4S, Re_VPR128.S^"["^vIndexHL^"]", fcmla_rotate
+is b_31=0 & b_30=1 & b_2429=0b101111 & b_2223=0b10 & b_21=0 & b_15=0 & b_12=1 & b_10=0 & fcmla_rotate & Rd_VPR128.4S & Rn_VPR128.4S & Re_VPR128.S & vIndexHL & Zd
 {
-	local tmp1:4 = SIMD_PIECE(Re_VPR128.S, vIndex:1);
+	local tmp1:8 = SIMD_PIECE(Re_VPR128.S, vIndexHL:1);
 	Rd_VPR128.4S = NEON_fcmla(Rn_VPR128.4S, tmp1, fcmla_rotate, 4:1);
 }
 
