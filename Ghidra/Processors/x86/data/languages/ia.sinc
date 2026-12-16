@@ -406,7 +406,11 @@ define context contextreg
   reserved=(0,3)
   addrsize=(5,5)        # =0  16-bit addressing  =1  32-bit addressing
 @endif
-  bit64=(4,4)           # =0  16/32 bit          =1  64-bit
+@ifdef IA64
+  bit64=(0,0)           # Alias longMode independently of addrsize
+@else
+  bit64=(4,4)           # Always zero in the 32-bit language
+@endif
   opsize=(6,7)          # =0  16-bit operands    =1  32-bit operands     =2 64-bit operands
   segover=(8,10)         # 0=default 1=cs 2=ss 3=ds 4=es 5=fs 6=gs
   highseg=(8,8)         # high bit of segover will be set for ES, FS, GS
