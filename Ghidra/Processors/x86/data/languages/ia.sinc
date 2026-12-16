@@ -2357,7 +2357,7 @@ macro fucompe(val1, val2) {
 
 # VEX encoding for type of VEX data flow.
 # Specification is "VEX.", "VEX.NDS", "VEX.NDD", or "VEX.DDS". If only "VEX." is present, then "VEX_NONE" must be used. 
-@define VEX_NONE	"vexMode=1"
+@define VEX_NONE	"vexMode=1 & vexVVVV=0"
 @define VEX_NDS		"vexMode=1"
 @define VEX_NDD		"vexMode=1"
 @define VEX_DDS		"vexMode=1"

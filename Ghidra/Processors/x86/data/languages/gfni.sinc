@@ -15,7 +15,7 @@ define pcodeop gf2p8affineinvqb;
 #xmm3/m128, imm8 B V/V
 #AVX GFNI Computes inverse affine transformation in the finite field GF(2^8).
 define pcodeop vgf2p8affineinvqb_avx;
-:VGF2P8AFFINEINVQB XmmReg1, vexVVVV_XmmReg, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_XmmReg; byte=0xCF; (XmmReg1 & ZmmReg1) ... & XmmReg2_m128; imm8
+:VGF2P8AFFINEINVQB XmmReg1, vexVVVV_XmmReg, XmmReg2_m128, imm8 is $(VEX_NDS) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_XmmReg; byte=0xCF; (XmmReg1 & ZmmReg1) ... & XmmReg2_m128; imm8
 [ evexD8Type = 0; evexTType = 0; ] # (TupleType Full)
 {
 	XmmReg1 = vgf2p8affineinvqb_avx( vexVVVV_XmmReg, XmmReg2_m128, imm8:1 );
@@ -25,7 +25,7 @@ define pcodeop vgf2p8affineinvqb_avx;
 #VGF2P8AFFINEINVQB ymm1, ymm2,
 #ymm3/m256, imm8 B V/V AVX
 #GFNI Computes inverse affine transformation in the finite field GF(2^8).
-:VGF2P8AFFINEINVQB YmmReg1, vexVVVV_YmmReg, YmmReg2_m256, imm8 is $(VEX_NONE) & $(VEX_L256) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_YmmReg; byte=0xCF; (YmmReg1 & ZmmReg1) ... & YmmReg2_m256; imm8
+:VGF2P8AFFINEINVQB YmmReg1, vexVVVV_YmmReg, YmmReg2_m256, imm8 is $(VEX_NDS) & $(VEX_L256) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_YmmReg; byte=0xCF; (YmmReg1 & ZmmReg1) ... & YmmReg2_m256; imm8
 [ evexD8Type = 0; evexTType = 0; ] # (TupleType Full)
 {
 	YmmReg1 = vgf2p8affineinvqb_avx( vexVVVV_YmmReg, YmmReg2_m256, imm8:1 );
@@ -79,7 +79,7 @@ define pcodeop gf2p8affineqb;
 #VGF2P8AFFINEQB xmm1, xmm2, xmm3/m128, imm8 B V/V AVX
 #GFNI Computes affine transformation in the finite field GF(2^8).
 define pcodeop vgf2p8affineqb_avx;
-:VGF2P8AFFINEQB XmmReg1, vexVVVV_XmmReg, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_XmmReg; byte=0xCE; (XmmReg1 & ZmmReg1) ... & XmmReg2_m128; imm8
+:VGF2P8AFFINEQB XmmReg1, vexVVVV_XmmReg, XmmReg2_m128, imm8 is $(VEX_NDS) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_XmmReg; byte=0xCE; (XmmReg1 & ZmmReg1) ... & XmmReg2_m128; imm8
 [ evexD8Type = 0; evexTType = 0; ] # (TupleType Full)
 {
 	XmmReg1 = vgf2p8affineqb_avx( vexVVVV_XmmReg, XmmReg2_m128, imm8:1 );
@@ -89,7 +89,7 @@ define pcodeop vgf2p8affineqb_avx;
 #VEX.256.66.0F3A.W1 CE /r /ib
 #VGF2P8AFFINEQB ymm1, ymm2, ymm3/m256, imm8 B V/V AVX
 #GFNI Computes affine transformation in the finite field GF(2^8).
-:VGF2P8AFFINEQB YmmReg1, vexVVVV_YmmReg, YmmReg2_m256, imm8 is $(VEX_NONE) & $(VEX_L256) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_YmmReg; byte=0xCE; (YmmReg1 & ZmmReg1) ... & YmmReg2_m256; imm8
+:VGF2P8AFFINEQB YmmReg1, vexVVVV_YmmReg, YmmReg2_m256, imm8 is $(VEX_NDS) & $(VEX_L256) & $(VEX_PRE_66) & $(VEX_0F3A) & $(VEX_W1) & vexVVVV_YmmReg; byte=0xCE; (YmmReg1 & ZmmReg1) ... & YmmReg2_m256; imm8
 [ evexD8Type = 0; evexTType = 0; ] # (TupleType Full)
 {
 	YmmReg1 = vgf2p8affineqb_avx( vexVVVV_YmmReg, YmmReg2_m256, imm8:1 );
@@ -143,7 +143,7 @@ define pcodeop gf2p8mulb;
 #VGF2P8MULB xmm1, xmm2, xmm3/m128 B V/V AVX
 #GFNI Multiplies elements in the finite field GF(2^8).
 define pcodeop vgf2p8mulb_avx;
-:VGF2P8MULB XmmReg1, vexVVVV_XmmReg, XmmReg2_m128, imm8 is $(VEX_NONE) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F38) & $(VEX_W0) & vexVVVV_XmmReg; byte=0xCF; (XmmReg1 & ZmmReg1) ... & XmmReg2_m128; imm8
+:VGF2P8MULB XmmReg1, vexVVVV_XmmReg, XmmReg2_m128, imm8 is $(VEX_NDS) & $(VEX_L128) & $(VEX_PRE_66) & $(VEX_0F38) & $(VEX_W0) & vexVVVV_XmmReg; byte=0xCF; (XmmReg1 & ZmmReg1) ... & XmmReg2_m128; imm8
 [ evexD8Type = 0; evexTType = 0; ] # (TupleType Full)
 {
 	XmmReg1 = vgf2p8affineqb_avx( vexVVVV_XmmReg, XmmReg2_m128, imm8:1 );
@@ -153,7 +153,7 @@ define pcodeop vgf2p8mulb_avx;
 #VEX.256.66.0F38.W0 CF /r
 #VGF2P8MULB ymm1, ymm2, ymm3/m256 B V/V AVX
 #GFNI Multiplies elements in the finite field GF(2^8).
-:VGF2P8MULB YmmReg1, vexVVVV_YmmReg, YmmReg2_m256, imm8 is $(VEX_NONE) & $(VEX_L256) & $(VEX_PRE_66) & $(VEX_0F38) & $(VEX_W0) & vexVVVV_YmmReg; byte=0xCF; (YmmReg1 & ZmmReg1) ... & YmmReg2_m256; imm8
+:VGF2P8MULB YmmReg1, vexVVVV_YmmReg, YmmReg2_m256, imm8 is $(VEX_NDS) & $(VEX_L256) & $(VEX_PRE_66) & $(VEX_0F38) & $(VEX_W0) & vexVVVV_YmmReg; byte=0xCF; (YmmReg1 & ZmmReg1) ... & YmmReg2_m256; imm8
 [ evexD8Type = 0; evexTType = 0; ] # (TupleType Full)
 {
 	YmmReg1 = vgf2p8mulb_avx( vexVVVV_YmmReg, YmmReg2_m256, imm8:1 );
