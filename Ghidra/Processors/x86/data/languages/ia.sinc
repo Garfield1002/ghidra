@@ -551,6 +551,7 @@ define token modrm (8)
   reg32_x       = (3,5)
   reg64_x       = (3,5)
   Sreg          = (3,5)
+  SregDest      = (3,5)
   creg          = (3,5)
   creg_x        = (3,5)
   debugreg      = (3,5)
@@ -691,6 +692,7 @@ define token override (8)  over=(0,7);
 attach variables [ r32   reg32   base   index ]         [ EAX  ECX  EDX  EBX  ESP  EBP  ESI  EDI ];
 attach variables [ r16   reg16 ]                        [ AX   CX   DX   BX   SP   BP   SI   DI ];
 attach variables [ r8    reg8 ]                         [ AL   CL   DL   BL   AH   CH   DH   BH ];
+attach variables SregDest [ ES _ SS DS FS GS _ _ ];
 attach variables Sreg  [  ES  CS  SS  DS  FS  GS   _   _  ];
 attach variables freg  [  ST0 ST1 ST2 ST3 ST4 ST5 ST6 ST7 ];
 attach variables [ debugreg ]  [ DR0 DR1 DR2 DR3 DR4 DR5 DR6 DR7 ];
@@ -4014,11 +4016,11 @@ define pcodeop TaskRegister;
 @ifdef IA64
 :MOV Rmr64,Sreg     is $(LONGMODE_ON) & vexMode=0 & opsize=2 & byte=0x8c; mod=3 & Rmr64 & Sreg    { Rmr64 = zext(Sreg); }
 @endif
-:MOV Sreg,m16       is vexMode=0 & byte=0x8e; (mod != 3 & Sreg) ... & m16                         { Sreg = m16; }
-:MOV Sreg,Rmr16     is vexMode=0 & opsize=0 & byte=0x8e; mod=3 & Rmr16 & Sreg                     { Sreg = Rmr16; }
-:MOV Sreg,Rmr32     is vexMode=0 & opsize=1 & byte=0x8e; mod=3 & Rmr32 & Sreg                     { Sreg = Rmr32(0); }
+:MOV SregDest,m16       is vexMode=0 & byte=0x8e; (mod != 3 & SregDest) ... & m16                         { SregDest = m16; }
+:MOV SregDest,Rmr16     is vexMode=0 & opsize=0 & byte=0x8e; mod=3 & Rmr16 & SregDest                     { SregDest = Rmr16; }
+:MOV SregDest,Rmr32     is vexMode=0 & opsize=1 & byte=0x8e; mod=3 & Rmr32 & SregDest                     { SregDest = Rmr32(0); }
 @ifdef IA64
-:MOV Sreg,Rmr64     is $(LONGMODE_ON) & vexMode=0 & opsize=2 & byte=0x8e; mod=3 & Rmr64 & Sreg    { Sreg = Rmr64(0); }
+:MOV SregDest,Rmr64     is $(LONGMODE_ON) & vexMode=0 & opsize=2 & byte=0x8e; mod=3 & Rmr64 & SregDest    { SregDest = Rmr64(0); }
 @endif
 :MOV AL,moffs8      is vexMode=0 & byte=0xa0; AL & moffs8               { AL=moffs8; }
 :MOV AX,moffs16     is vexMode=0 & opsize=0 & byte=0xa1; AX & moffs16         { AX=moffs16; }
