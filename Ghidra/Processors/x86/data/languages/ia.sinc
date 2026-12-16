@@ -3750,7 +3750,7 @@ jccRel32: rel32, "bn"  is segover=1 & rel32 { export rel32; }
 jccRel32: rel32, "bt"  is segover=3 & rel32 { export rel32; }
 
 :J^cc jccRel8      is vexMode=0 & row=7 & cc; jccRel8                                          { if (cc) goto jccRel8; }
-:J^cc jccRel16     is $(LONGMODE_OFF) & vexMode=0 & opsize=0 & byte=0xf; row=8 & cc; jccRel16  { if (cc) goto jccRel16; }
+:J^cc jccRel16     is vexMode=0 & opsize=0 & byte=0xf; row=8 & cc; jccRel16  { if (cc) goto jccRel16; }
 :J^cc jccRel32     is vexMode=0 & opsize=1 & byte=0xf; row=8 & cc; jccRel32                    { if (cc) goto jccRel32; }
 :J^cc jccRel32     is vexMode=0 & opsize=2 & byte=0xf; row=8 & cc; jccRel32                    { if (cc) goto jccRel32; }
 
