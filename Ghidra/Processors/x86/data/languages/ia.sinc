@@ -4589,7 +4589,8 @@ define pcodeop readPID;
 @endif
 
 define pcodeop rdpkru_u32;
-:RDPKRU         is vexMode=0 & byte=0x0f; byte=0x01; byte=0xee { EAX = rdpkru_u32(); }
+:RDPKRU         is vexMode=0 & byte=0x0f; byte=0x01; byte=0xee & check_EAX_dest & check_EDX_dest
+{ EAX = rdpkru_u32(); EDX = 0; build check_EAX_dest; build check_EDX_dest; }
 
 define pcodeop rdpmc;
 :RDPMC          is vexMode=0 & byte=0xf; byte=0x33 { tmp:8 = rdpmc(ECX); EDX = tmp(4); EAX = tmp:4; }
