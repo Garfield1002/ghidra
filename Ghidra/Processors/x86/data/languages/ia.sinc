@@ -4993,7 +4993,16 @@ define pcodeop skinit;
 
 :SWAPGS             is vexMode=0 & bit64=1 & byte=0x0f; byte=0x01; byte=0xf8   { swapgs(); }
 
-:RDTSCP             is vexMode=0 & byte=0x0f; byte=0x01; byte=0xf9   { rdtscp(); }
+:RDTSCP             is vexMode=0 & byte=0x0f; byte=0x01; byte=0xf9 & check_EAX_dest & check_EDX_dest & check_ECX_dest
+{
+    local result:12 = rdtscp();
+    EAX = result[0,32];
+    EDX = result[32,32];
+    ECX = result[64,32];
+    build check_EAX_dest;
+    build check_EDX_dest;
+    build check_ECX_dest;
+}
 
 :TEST   AL,imm8     is vexMode=0 & byte=0xA8; AL & imm8                 { logicalflags(); local tmp =   AL & imm8;  resultflags(tmp); }
 :TEST   AX,imm16    is vexMode=0 & opsize=0; byte=0xA9; AX & imm16          { logicalflags(); local tmp =   AX & imm16; resultflags(tmp); }
