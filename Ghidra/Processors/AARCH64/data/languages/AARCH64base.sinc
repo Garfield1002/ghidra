@@ -3939,7 +3939,7 @@ is sf=1 & opc=1 & b_2428=0x12 & b_2223=0 & imm6=0 & DecodeWMask64 & aa_Xn=31 & R
 # AUNIT --inst x2a0003e0/mask=xff2003e0 --status pass
 
 :mov Rd_GPR32, RegShift32Log
-is b_31=0 & b_2430=0b0101010 & b_21=0 & b_0509=0b11111 & RegShift32Log & Rd_GPR32 & Rd_GPR64
+is b_31=0 & b_2430=0b0101010 & b_21=0 & b_0509=0b11111 & aa_extreg_shift=0 & imm6=0 & RegShift32Log & Rd_GPR32 & Rd_GPR64
 {
 	# special case ORR
 	tmp_1:4 = RegShift32Log;
@@ -3952,7 +3952,7 @@ is b_31=0 & b_2430=0b0101010 & b_21=0 & b_0509=0b11111 & RegShift32Log & Rd_GPR3
 # AUNIT --inst xaa0003e0/mask=xff2003e0 --status pass
 
 :mov Rd_GPR64, RegShift64Log
-is b_31=1 & b_2430=0b0101010 & b_21=0 & b_0509=0b11111 & RegShift64Log & Rd_GPR64
+is b_31=1 & b_2430=0b0101010 & b_21=0 & b_0509=0b11111 & aa_extreg_shift=0 & imm6=0 & RegShift64Log & Rd_GPR64
 {
 	# special case of ORR
 	tmp_1:8 = RegShift64Log;
